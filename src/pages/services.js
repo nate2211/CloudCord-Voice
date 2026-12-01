@@ -42,7 +42,7 @@ import {
     Terminal,
     Troubleshoot,
 } from '@mui/icons-material';
-
+import Helmet from 'react-helmet-async';
 const servicePills = [
     { label: 'AWS support', icon: <CloudQueue /> },
     { label: 'VoIP setup', icon: <PhoneInTalk /> },

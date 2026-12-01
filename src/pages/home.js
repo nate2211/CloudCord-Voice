@@ -33,7 +33,7 @@ import {
     Troubleshoot,
     VerifiedUser,
 } from '@mui/icons-material';
-
+import Helmet from 'react-helmet-async';
 const contactEmail = 'cloudcordvoice@protonmail.com';
 
 const serviceHighlights = [

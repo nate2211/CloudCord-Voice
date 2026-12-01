@@ -29,7 +29,7 @@ import {
     SupportAgent,
     Troubleshoot,
 } from '@mui/icons-material';
-
+import Helmet from 'react-helmet-async';
 const WEB3FORMS_ACCESS_KEY = '35829ef1-413d-41d1-92cb-d6351aa427a9';
 
 const contactEmail = 'cloudcordvoice@protonmail.com';
