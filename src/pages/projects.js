@@ -35,7 +35,7 @@ import {
     Terminal,
     VerifiedUser,
 } from '@mui/icons-material';
-import Helmet from 'react-helmet-async';
+import { Helmet } from 'react-helmet-async';
 const githubProfileUrl = 'https://github.com/nate2211';
 
 const featuredProjects = [

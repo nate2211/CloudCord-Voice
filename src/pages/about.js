@@ -25,7 +25,7 @@ import {
     Terminal,
     Troubleshoot,
 } from '@mui/icons-material';
-import Helmet from 'react-helmet-async';
+import { Helmet } from 'react-helmet-async';
 const serviceHighlights = [
     {
         label: 'AWS support',
