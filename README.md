@@ -1,70 +1,35 @@
-# Getting Started with Create React App
+# CloudCord Voice — Cloudflare deployment and AdSense preparation
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This archive retains the existing React website, images, contact form, voice signaling Worker and Durable Object migration. It excludes local Git history, IDE state, Wrangler runtime state, and incomplete dependency installs. Copy these files into your existing Git working tree if you want to preserve its history and remote.
 
-## Available Scripts
+## Deploy (Node 22 recommended)
 
-In the project directory, you can run:
+```powershell
+npm ci
+npm run test:routing
+npm run build
+npx wrangler deploy
+```
 
-### `npm start`
+The production build goes into `build/` and automatically runs a verifier for hashed assets, AdSense and public files. The supplied `wrangler.toml` targets the existing `cloudcordvoice` Worker; verify this is your intended production Worker before deployment. Existing Cloudflare dashboard custom domains and Durable Object binding/migration are intended to remain in place. Use `npx wrangler login` if needed. Verify both apex and www hostnames point to the intended deployment. Avoid putting credentials in the archive or source repository.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## What changed
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Explicit document route allowlist; missing JS/CSS/image paths return real 404 responses, not index.html. HTML documents are returned with `Cache-Control: no-store` to avoid referencing older hashed bundles. Asset caching is otherwise retained. Cloudflare Worker-first routing runs for all requests; review Worker request usage for high-traffic sites.
+- Removed unconditional homepage image preload/prefetch. Added canonical metadata for direct document requests, fixed sitemap filename and added a text-format sitemap.
+- Retained publisher `ca-pub-7468131499712645` and corresponding `ads.txt`. The advertising script is present in the homepage and selected content pages, removed on contact and voice pages by the Worker. New guides use standalone HTML, which is available without JavaScript. Privacy and terms pages are ad-free. The main navigation uses full document requests to avoid carrying ad scripts into voice sessions.
+- Existing WebSocket signaling routes and Durable Object implementation preserved. No changes to the voice transport or contact service credentials.
 
-### `npm test`
+## Cloudflare and AdSense dashboard steps
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. Remove or detach any separate CloudCord Ad Manager injection route for this domain, if previously created; the source already has an AdSense loader. Avoid duplicate scripts or a second Worker replacing `/ads.txt`.
+2. Purge cached HTML for the affected hostnames, especially `/`, if a cache rule overrides origin headers; disable cache-everything rules for documents. Do not cache `/api/*` or voice room responses. Check that www and apex serve the same deployment. If necessary, use a Cloudflare redirect from www to apex preserving path/query, after verifying both hostnames are configured.
+3. In AdSense, add or verify `cloud-cord.com`, request review and configure Auto ads. Exclude `/voice-call`, `/contact`, `/privacy`, `/terms`, `/guides` (the guide index), and any non-content or utility URLs from Auto ads. Confirm the page exclusion for `/guides` is exact rather than a prefix if you want article pages eligible. Avoid ads near call controls or form buttons.
+4. Set up Google's certified consent message under AdSense → Privacy & messaging for applicable EEA/UK/Swiss visitors, plus applicable US state privacy messages. Review actual data collection, retention and contact details in the supplied draft privacy/terms pages before publishing; the archive cannot configure or certify the account-side consent platform.
+5. Check that `https://cloud-cord.com/ads.txt` returns 200 with `text/plain` and the publisher line. Check that the homepage has one AdSense script. Verify browser developer tools Network response for actual JS bundle: 200, JavaScript content type, not HTML. Request `/static/js/nonexistent.js` and expect 404. Verify `/api/voice/health` returns JSON and conduct a two-browser room call. Verify all guide and policy links. Test in a clean browser profile without an ad blocker for diagnosis; respect visitor blocking choices.
 
-### `npm run build`
+`ERR_BLOCKED_BY_CLIENT` on adsbygoogle.js usually indicates an ad/privacy blocker, not a broken deployment. `contentscript.js` listener and ObjectMultiplex warnings commonly originate from browser extensions; check in a clean profile. Do not modify the website to bypass such blockers. The missing-bundle syntax error is addressed in routing; stale cached HTML or an overriding external Worker can still cause issues until corrected.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Verification status
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Six dependency-free Node routing tests passed against a mocked assets binding. The React dependency install could not complete in the preparation environment because the npm registry DNS lookup failed (EAI_AGAIN). A complete production build and live Cloudflare/AdSense tests have not been performed. Run the above commands locally and confirm dashboard settings before production use. Google approval and ad availability are not guaranteed.

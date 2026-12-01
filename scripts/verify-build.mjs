@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+const root = new URL('../build/', import.meta.url);
+const read = p => readFileSync(new URL(p,root),'utf8');
+const html = read('index.html');
+const files = [...html.matchAll(/(?:src|href)=["'](\/static\/[^"']+)["']/g)].map(m=>m[1]);
+assert(files.some(p=>p.endsWith('.js')), 'Expected at least one compiled JS bundle');
+for(const file of files) assert(existsSync(new URL(file.slice(1),root)),`Missing built asset: ${file}`);
+assert.equal((html.match(/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/g)||[]).length,1,'Expected exactly one AdSense loader');
+assert.match(read('ads.txt'), /google\.com, pub-7468131499712645, DIRECT, f08c47fec0942fa0/);
+for(const file of ['sitemap.xml','robots.txt','privacy.html','terms.html','guides.html','guides/voice-troubleshooting.html','guides/dns-troubleshooting.html','guides/business-phone-checklist.html']) assert(existsSync(new URL(file,root)),`Missing public file: ${file}`);
+console.log(`Verified ${files.length} compiled asset references, publisher ID and required public pages.`);

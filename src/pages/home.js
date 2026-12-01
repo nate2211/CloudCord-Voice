@@ -533,7 +533,7 @@ function Home() {
 
                                 <Button
                                     component={NavLink}
-                                    to="/contact"
+                                    to="/contact" reloadDocument
                                     variant="outlined"
                                     size="large"
                                     endIcon={<ArrowForward />}

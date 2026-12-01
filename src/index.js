@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
+import { HelmetProvider } from 'react-helmet-async';
 
 import { ThemeProvider, createTheme, CssBaseline } from '@mui/material';
 
@@ -103,9 +104,11 @@ root.render(
         <ThemeProvider theme={theme}>
             <CssBaseline />
 
-            <BrowserRouter>
-                <App />
-            </BrowserRouter>
+            <HelmetProvider>
+                <BrowserRouter>
+                    <App />
+                </BrowserRouter>
+            </HelmetProvider>
         </ThemeProvider>
     </React.StrictMode>
 );

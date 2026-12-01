@@ -1,3 +1,4 @@
+import { serveWebsite } from "./site-routing.mjs";
 /* eslint-env worker */
 /* global WebSocketPair */
 
@@ -198,6 +199,6 @@ export default {
             );
         }
 
-        return env.ASSETS.fetch(request);
+        return serveWebsite(request, env.ASSETS);
     },
 };

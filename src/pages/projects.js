@@ -696,7 +696,7 @@ function Projects() {
 
                             <Button
                                 component={NavLink}
-                                to="/contact"
+                                to="/contact" reloadDocument
                                 variant="outlined"
                                 endIcon={<ArrowForward />}
                                 sx={{ width: { xs: '100%', sm: 'fit-content' } }}

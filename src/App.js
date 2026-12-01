@@ -73,7 +73,7 @@ function NotFound() {
                 This page does not exist.
             </Typography>
 
-            <Button component={NavLink} to="/" variant="contained" size="large">
+            <Button component={NavLink} to="/" reloadDocument variant="contained" size="large">
                 Return Home
             </Button>
         </Container>
@@ -103,6 +103,7 @@ function App() {
                         <Stack
                             component={NavLink}
                             to="/"
+                            reloadDocument
                             direction="row"
                             alignItems="center"
                             spacing={1.25}
@@ -167,6 +168,7 @@ function App() {
                                     key={link.label}
                                     component={NavLink}
                                     to={link.href}
+                                    reloadDocument
                                     end={link.end}
                                     startIcon={link.icon}
                                     color="inherit"
@@ -210,6 +212,7 @@ function App() {
                                 key={link.label}
                                 component={NavLink}
                                 to={link.href}
+                                reloadDocument
                                 end={link.end}
                                 startIcon={link.icon}
                                 color="inherit"
@@ -246,6 +249,17 @@ function App() {
                 <Route path="/contact" element={<Contact />} />
                 <Route path="*" element={<NotFound />} />
             </Routes>
+            <Box component="footer" sx={{ borderTop: '1px solid', borderColor: 'divider', py: 4 }}>
+                <Container maxWidth="xl">
+                    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} alignItems={{ sm: 'center' }} flexWrap="wrap">
+                        <Typography color="text.secondary">CloudCord Voice</Typography>
+                        <Button href="/guides" color="inherit">Technical guides</Button>
+                        <Button href="/privacy" color="inherit">Privacy & advertising</Button>
+                        <Button href="/terms" color="inherit">Terms of use</Button>
+                        <Button href="/contact" color="inherit">Contact</Button>
+                    </Stack>
+                </Container>
+            </Box>
         </Box>
     );
 }

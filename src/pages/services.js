@@ -336,7 +336,7 @@ function Services() {
                     <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
                         <Button
                             component={NavLink}
-                            to="/contact"
+                            to="/contact" reloadDocument
                             variant="contained"
                             size="large"
                             startIcon={<ContactPhone />}

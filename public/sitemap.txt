@@ -1,32 +1,12 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://cloud-cord.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.00</priority>
-  </url>
-
-  <url>
-    <loc>https://cloud-cord.com/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-
-  <url>
-    <loc>https://cloud-cord.com/services</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-
-  <url>
-    <loc>https://cloud-cord.com/projects</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-
-  <url>
-    <loc>https://cloud-cord.com/contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.90</priority>
-  </url>
-</urlset>
+https://cloud-cord.com/
+https://cloud-cord.com/about
+https://cloud-cord.com/services
+https://cloud-cord.com/projects
+https://cloud-cord.com/contact
+https://cloud-cord.com/voice-call
+https://cloud-cord.com/guides
+https://cloud-cord.com/guides/voice-troubleshooting
+https://cloud-cord.com/guides/dns-troubleshooting
+https://cloud-cord.com/guides/business-phone-checklist
+https://cloud-cord.com/privacy
+https://cloud-cord.com/terms
