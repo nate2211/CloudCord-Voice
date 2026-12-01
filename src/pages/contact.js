@@ -198,6 +198,20 @@ function Contact() {
 
     return (
         <Box>
+            <Helmet>
+                <title>Contact | CloudCord Contact</title>
+                <meta
+                    name="description"
+                    content="Get in touch with CloudCord for all your cloud solutions needs."
+                />
+                <meta
+                    name="keywords"
+                    content="CloudCord, cloud solutions, innovative cloud services, cloud consulting"
+                />
+                <link rel="canonical" href="https://cloud-cord.com/contact" />
+                <meta name="google-adsense-account" content="ca-pub-7468131499712645"/>
+
+            </Helmet>
             <Container maxWidth="xl" sx={{ py: { xs: 7, md: 10 } }}>
                 <Stack spacing={3} sx={{ maxWidth: 1050 }}>
                     <Chip

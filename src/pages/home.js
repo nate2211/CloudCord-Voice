@@ -430,6 +430,20 @@ function PhotoPanel({
 function Home() {
     return (
         <Box>
+            <Helmet>
+                <title>Home | CloudCord Home</title>
+                <meta
+                    name="description"
+                    content="Welcome to CloudCord, where we deliver innovative cloud solutions."
+                />
+                <meta
+                    name="keywords"
+                    content="CloudCord, cloud solutions, innovative cloud services, cloud consulting"
+                />
+                <link rel="canonical" href="https://cloud-cord.com/" />
+                <meta name="google-adsense-account" content="ca-pub-7468131499712645"/>
+
+            </Helmet>
             <Box
                 sx={{
                     position: 'relative',

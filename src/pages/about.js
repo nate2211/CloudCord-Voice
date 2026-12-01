@@ -247,6 +247,19 @@ function ServiceWrapRow() {
 function About() {
     return (
         <Box>
+            <Helmet>
+                <title>About | CloudCord About</title>
+                <meta
+                    name="description"
+                    content="Learn more about CloudCord and our commitment to delivering innovative cloud solutions."
+                />
+                <meta
+                    name="keywords"
+                    content="CloudCord, cloud solutions, innovative cloud services, cloud consulting"
+                />
+                <link rel="canonical" href="https://cloud-cord.com/about" />
+                <meta name="google-adsense-account" content="ca-pub-7468131499712645"/>
+            </Helmet>
             <Container maxWidth="xl" sx={{ py: { xs: 7, md: 10 } }}>
                 <Stack spacing={2.5} sx={{ maxWidth: 1080 }}>
                     <Chip

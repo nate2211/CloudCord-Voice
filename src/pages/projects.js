@@ -629,6 +629,20 @@ function SystemsProofCard({ item }) {
 function Projects() {
     return (
         <Box>
+            <Helmet>
+                <title>Projects | CloudCord Projects</title>
+                <meta
+                    name="description"
+                    content="Show of cloudcord projects we have worked on."
+                />
+                <meta
+                    name="keywords"
+                    content="CloudCord projects, CloudCord portfolio, CloudCord case studies, CloudCord technical work"
+                />
+                <link rel="canonical" href="https://cloud-cord.com/projects" />
+                <meta name="google-adsense-account" content="ca-pub-7468131499712645"/>
+
+            </Helmet>
             <Box
                 sx={{
                     overflow: 'hidden',

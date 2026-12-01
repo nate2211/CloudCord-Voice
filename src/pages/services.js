@@ -292,6 +292,20 @@ function ResponsivePillGrid() {
 function Services() {
     return (
         <Box>
+            <Helmet>
+                <title>Services | CloudCord Services</title>
+                <meta
+                    name="description"
+                    content="Show of cloudcord services we offer."
+                />
+                <meta
+                    name="keywords"
+                    content="CloudCord services, CloudCord support, CloudCord consulting, CloudCord consulting services, CloudCord cloud services, CloudCord cloud consulting"
+                />
+                <link rel="canonical" href="https://cloud-cord.com/services" />
+                <meta name="google-adsense-account" content="ca-pub-7468131499712645"/>
+
+            </Helmet>
             <Container maxWidth="xl" sx={{ py: { xs: 7, md: 10 } }}>
                 <Stack spacing={2.5} sx={{ maxWidth: 1100 }}>
                     <Chip

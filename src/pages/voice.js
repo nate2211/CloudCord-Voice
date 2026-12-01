@@ -18,6 +18,8 @@ function Voice() {
                     content="CloudCord Voice call, WebRTC group call, browser voice chat, webcam room, video room"
                 />
                 <link rel="canonical" href="https://cloud-cord.com/voice-call" />
+                <meta name="google-adsense-account" content="ca-pub-7468131499712645"/>
+
             </Helmet>
 
             <Box
