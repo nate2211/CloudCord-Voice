@@ -13,6 +13,7 @@ import {
 
 import {
     Code,
+    Language,
     HeadsetMic,
     HomeRounded,
     InfoRounded,
@@ -27,6 +28,8 @@ import Services from './pages/services';
 import Contact from './pages/contact';
 import Projects from './pages/projects';
 import Voice from './pages/voice';
+import Websites from './pages/websites';
+import { depopUrl } from './website-directory.mjs';
 
 const navLinks = [
     {
@@ -49,6 +52,11 @@ const navLinks = [
         label: 'Projects',
         href: '/projects',
         icon: <Code />,
+    },
+    {
+        label: 'Websites',
+        href: '/websites',
+        icon: <Language />,
     },
     {
         label: 'Voice Call',
@@ -159,7 +167,7 @@ function App() {
                             direction="row"
                             spacing={0.75}
                             sx={{
-                                display: { xs: 'none', md: 'flex' },
+                                display: { xs: 'none', lg: 'flex' },
                                 alignItems: 'center',
                             }}
                         >
@@ -198,7 +206,7 @@ function App() {
                         direction="row"
                         spacing={0.75}
                         sx={{
-                            display: { xs: 'flex', md: 'none' },
+                            display: { xs: 'flex', lg: 'none' },
                             overflowX: 'auto',
                             pb: 1.25,
                             scrollbarWidth: 'none',
@@ -245,6 +253,7 @@ function App() {
                 <Route path="/about" element={<About />} />
                 <Route path="/services" element={<Services />} />
                 <Route path="/projects" element={<Projects />} />
+                <Route path="/websites" element={<Websites />} />
                 <Route path="/voice-call" element={<Voice />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="*" element={<NotFound />} />
@@ -253,6 +262,8 @@ function App() {
                 <Container maxWidth="xl">
                     <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} alignItems={{ sm: 'center' }} flexWrap="wrap">
                         <Typography color="text.secondary">CloudCord Voice</Typography>
+                        <Button href="/websites" color="inherit">Our websites</Button>
+                        <Button href={depopUrl} target="_blank" rel="noopener noreferrer" color="inherit">Unusual Suspects Clothing on Depop</Button>
                         <Button href="/guides" color="inherit">Technical guides</Button>
                         <Button href="/privacy" color="inherit">Privacy & advertising</Button>
                         <Button href="/terms" color="inherit">Terms of use</Button>

@@ -33,3 +33,19 @@ The production build goes into `build/` and automatically runs a verifier for ha
 ## Verification status
 
 Six dependency-free Node routing tests passed against a mocked assets binding. The React dependency install could not complete in the preparation environment because the npm registry DNS lookup failed (EAI_AGAIN). A complete production build and live Cloudflare/AdSense tests have not been performed. Run the above commands locally and confirm dashboard settings before production use. Google approval and ad availability are not guaranteed.
+
+## Cloud-Cord website network
+
+The **Websites** navigation item opens `/websites`. It includes the website directory, search and category filters, Amazon affiliate equipment links, and the Unusual Suspects Clothing creator/Depop feature. The directory data lives in `src/website-directory.mjs`, shared by the React page and Cloudflare's server-delivered HTML fallback. Update that catalog to add a website or change a link. The standalone clothing intake site's exact address has not been confirmed; its card currently links to the creator's Depop page rather than a guessed domain. Configured project URLs should be checked against your active deployments before publishing.
+
+Amazon category links use the existing `thelab030-20` associate tag. Previously supplied Amazon short URLs are preserved without guessing their product names. Affiliate disclosures and sponsored link attributes are included. Confirm all destinations, product labels, and your Associates account's approved website list before deployment.
+
+```bash
+npm ci
+npm run test:routing
+CI=true npm test -- --watchAll=false
+npm run build
+npx wrangler deploy
+```
+
+The worker routing tests passed in the patch environment. The full React build and component tests require installing the existing npm dependencies (the package registry was unavailable in the patch environment).

@@ -18,3 +18,21 @@ test('valid JS retains its MIME type',async()=>{const r=await run('/static/js/ma
 test('no ads in interactive pages, privacy page, or guide index',async()=>{for(const p of ['/voice-call?room=room-demo','/contact','/privacy','/guides']){const r=await run(p);assert.equal(r.status,200);assert.doesNotMatch(await r.text(),/adsbygoogle\.js/);}});
 test('ads.txt returns actual plain text',async()=>{const r=await run('/ads.txt');assert.match(r.headers.get('content-type'),/text\/plain/);assert.match(await r.text(),/pub-7468131499712645/);});
 test('HEAD and canonical redirects',async()=>{const r=await run('/','HEAD');assert.equal(r.status,200);assert.equal(await r.text(),'');assert.equal((await run('/about/')).status,308);assert.equal((await run('/index.html')).status,308);});
+
+test('websites route has crawlable directory, distinct metadata and disclosed affiliate links', async () => {
+  const r = await run('/websites');
+  assert.equal(r.status, 200);
+  const body = await r.text();
+  assert.match(body, /<link rel="canonical" href="https:\/\/cloud-cord\.com\/websites"/);
+  assert.match(body, /<title>Our Websites & Creator Network \| CloudCord Voice<\/title>/);
+  assert.match(body, /name="description" content="Explore Cloud-Cord websites/);
+  for (const name of ['MusicStudioLab','AudioMasterLab','ImageMasterLab','VideoMasterLab','SuiteOfficeLab','ResaleMasterLab','VoxelFrontier','Unusual Suspects Clothing Store','Unusual Suspects Music','Cloud-Cord Production']) assert.ok(body.includes(name), name);
+  assert.ok(!body.toLowerCase().includes('waybacklab'), 'Undeployed WaybackLab must not appear');
+  assert.match(body, /https:\/\/www\.depop\.com\/unusualsuspectsclothing\//);
+  assert.match(body, /As an Amazon Associate I earn from qualifying purchases/);
+  assert.match(body, /tag=thelab030-20" rel="sponsored noopener noreferrer"/);
+  assert.match(body, /https:\/\/amzn\.to\/4oYIX1z/);
+  assert.doesNotMatch(body, /<noscript>/);
+  assert.equal((await run('/websites/')).status, 308);
+  assert.equal(await (await run('/websites','HEAD')).text(),'');
+});
